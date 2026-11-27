@@ -1,16 +1,17 @@
-:root[data-theme="dark"] {
-    --bg:   #1a1a1a;
+
+:root[data-theme="light"] {
+    --bg:   #f7feff;
     --surface: ;
-    --text: #eee;
+    --text: #222;
     --text-muted: ;
     --accent: ;
     --border: ;
 }
 
-:root[data-theme="light"] {
-    --bg:   #fcf1df;
+:root[data-theme="dark"] {
+    --bg:   #1a1a1a;
     --surface: ;
-    --text: #222;
+    --text: #eee;
     --text-muted: ;
     --accent: ;
     --border: ;
@@ -24,3 +25,4 @@ body {
     background-color: var(--bg);
     color: var(--text);
 }
+

@@ -7,10 +7,12 @@
     // ============================================================
 
     // ---------- SERVER FILE PATHS (used by PHP) ----------
-    // dirname(__DIR__) goes up from thyrogi/php/ to thyrogi/
     define('ROOT_PATH', dirname(__DIR__) . '/');
 
-    define('ASSETS_PATH', ROOT_PATH . 'assets/');
+    define('PUBLIC_PATH',        ROOT_PATH . 'public/');
+    define('PROJECT_PAGES_PATH', PUBLIC_PATH . 'project_pages/');
+
+    define('ASSETS_PATH', PUBLIC_PATH . 'assets/');
     define('AUDIO_PATH',  ASSETS_PATH . 'audio/');
     define('CSS_PATH',    ASSETS_PATH . 'css/');
     define('FONTS_PATH',  ASSETS_PATH . 'fonts/');
@@ -22,15 +24,12 @@
 
     define('RWM_PATH',    ASSETS_PATH . 'rwm/');
 
-    define('JS_PATH',   ROOT_PATH . 'js/');
+    define('JS_PATH',   ASSETS_PATH . 'js/');
 
     define('PHP_PATH',  ROOT_PATH . 'php/');
     define('SETTINGS_PATH',   PHP_PATH . 'settings/');
     define('CLASSES_PATH',    PHP_PATH . 'classes/');
     define('EXCEPTIONS_PATH', CLASSES_PATH . 'exceptions/');
-
-    define('PUBLIC_PATH',        ROOT_PATH . 'public/');
-    define('PROJECT_PAGES_PATH', PUBLIC_PATH . 'project_pages/');
 
     // ---------- URLs (used by the browser) ----------
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
@@ -50,23 +49,24 @@
     $rootPath = str_replace('\\', '/', $rootPath);
 
     if ($docRoot !== '' && strpos($rootPath, $docRoot) === 0) {
-        $basePath = substr($rootPath, strlen($docRoot)); // e.g. "/thyrogi"
+        $basePath = substr($rootPath, strlen($docRoot));
     } else {
         $basePath = '';
     }
 
     define('BASE_URL', $protocol . $host . $basePath);
 
-    define('ASSETS_URL', BASE_URL . '/assets/');
+    define('PUBLIC_URL',        BASE_URL . '/public/');
+    define('PROJECT_PAGES_URL', PUBLIC_URL .'project_pages/');
+
+    define('ASSETS_URL', PUBLIC_URL . '/assets/');
     define('AUDIO_URL',  ASSETS_URL . 'audio/');
     define('CSS_URL',    ASSETS_URL . 'css/');
     define('FONTS_URL',  ASSETS_URL . 'fonts/');
     define('IMG_URL',    ASSETS_URL . 'img/');
+    define('JS_URL',     ASSETS_URL . 'js/');
     define('PIECE_URL',  ASSETS_URL . 'page_pieces/');
     define('ROM_URL',    ASSETS_URL . 'rom/');
     define('RWM_URL',    ASSETS_URL . 'rwm/');
 
-    define('JS_URL',            BASE_URL . '/js/');
-    define('PUBLIC_URL',        BASE_URL . '/public/');
-    define('PROJECT_PAGES_URL', PUBLIC_URL .'project_pages/');
 ?>
